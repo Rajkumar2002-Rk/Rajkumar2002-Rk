@@ -8,7 +8,7 @@
 
 <b>B.Tech Artificial Intelligence</b> — Amrita Vishwa Vidyapeetham &nbsp;·&nbsp; <b>MS Computer Science</b> — Pace University, New York
 
-[![Typing](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=3200&pause=800&color=3B82F6&center=true&vCenter=true&width=820&height=46&lines=Rules+decide.+The+model+explains.;~56+deterministic+gates+between+codegen+and+deploy;The+LLM+is+never+the+single+point+of+failure)](https://rajkumarai.dev)
+[![Typing](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=3200&pause=800&color=3B82F6&center=true&vCenter=true&width=820&height=46&lines=Rules+decide.+The+model+explains.;13+deterministic+detectors+between+codegen+and+deploy;The+LLM+is+never+the+single+point+of+failure)](https://rajkumarai.dev)
 
 ## *I build AI systems where the model is never the single point of failure.*
 
@@ -52,7 +52,7 @@ Rules decide. The model explains. That is the difference between a demo and some
 
 I'm an AI Engineer working on **LLM systems where deterministic code checks the model's work** — multi-agent pipelines, agentic orchestration, retrieval, and the unglamorous infrastructure that keeps them honest.
 
-The pattern in everything I build is the same: I don't let a language model make the decision that matters. In **Fintel** a deterministic scoring engine issues the BUY/HOLD/SELL and GPT-4o is only allowed to explain it. In **MedEval** a pure-Python rules engine assigns the ESI urgency level and the LLM is structurally barred from touching it. In **ai-org** roughly 56 deterministic integrity gates stand between generated code and a deploy, each one grounded in a real captured bug and locked with a regression test. The model is a component, not the architecture.
+The pattern in everything I build is the same: I don't let a language model make the decision that matters. In **Fintel** a deterministic scoring engine issues the BUY/HOLD/SELL and GPT-4o is only allowed to explain it. In **MedEval** a pure-Python rules engine assigns the ESI urgency level and the LLM is structurally barred from touching it. In **ai-org** 13 deterministic code-integrity detectors, plus build, boot, QA and security gates, stand between generated code and a deploy, each one grounded in a real captured bug and locked with a regression test. The model is a component, not the architecture.
 
 - **Agentic systems** — LangGraph `StateGraph` pipelines, fan-out/fan-in orchestration, typed state with reducers, conditional aborts, tool calling
 - **Multi-agent engineering** — specialised agents for analysis, architecture, codegen, security review, QA and deploy, coordinated end to end without a human in the loop
@@ -69,7 +69,7 @@ The pattern in everything I build is the same: I don't let a language model make
 
 | Metric | Result | System |
 |:--|:--|:--|
-| **Deterministic integrity gates** | **~56**, each grounded in a captured bug + locked by a regression test | ai-org |
+| **Deterministic code-integrity detectors** | **13**, plus build, boot, QA and security gates, each grounded in a captured bug + locked by a regression test | ai-org |
 | **Autonomous certified deploy** | Run **2081** — security reviewer found *and repaired* a live JWT-in-URL vuln | ai-org |
 | **Under-triage rate** | **20% → 10%** after tuning, across a 50-case harness | MedEval |
 | **Clinical rules, zero LLM in the decision** | **68** YAML rules across 4 tiers, all carrying a decision point | MedEval |
@@ -96,7 +96,7 @@ Most "AI builds your app" projects generate code and stop. The hard part isn't g
 ```mermaid
 flowchart LR
     A["Plain-English<br/>idea"] --> B["BA +<br/>Architect"] --> C["Developer<br/>Agents"]
-    C --> D{"Integrity Engine<br/>~56 gates"}
+    C --> D{"Integrity Engine<br/>13 detectors + gates"}
     D -->|fail| C
     D -->|pass| E{"Opus<br/>Security Review"}
     E -->|not certified| C
@@ -107,7 +107,7 @@ flowchart LR
 
 ### The differentiator — the Code Integrity Engine
 
-Roughly **56 numbered fixes**, each one a deterministic gate. Every gate is grounded in a bug that was actually captured in a real run, and every gate is locked with a regression test. They validate code during generation *and* after every rewrite, catching what AI codegen actually ships in practice:
+Roughly **56 numbered fixes**, each grounded in a bug that was actually captured in a real run and locked with a regression test. The recurring ones became deterministic checks: 13 code-integrity detectors plus build, boot, QA and security gates. They validate code during generation *and* after every rewrite, catching what AI codegen actually ships in practice:
 
 `hallucinated imports and submodules` · `broken schemas` · `dangling foreign keys` · `unsafe auto-fixes` · `truncated / unparseable frontend files` · `missing auth or login flows` · `JWT-in-URL`
 
